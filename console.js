@@ -622,7 +622,7 @@
     const promise = new Promise((yes,no) => { resolve=yes; reject=no; });
     loading.set(id,{promise,resolve});
     const script = document.createElement("script");
-    script.src = BASE + "/" + id + "/" + id + ".nocache.js?v=f06f6630ad";
+    script.src = BASE + "/" + id + "/" + id + ".nocache.js?v=9b13a3cd10";
     script.onerror = () => { loading.delete(id); script.remove(); reject(new Error(t("shell.error.module","화면 모듈을 불러오지 못했습니다."))); };
     document.head.append(script);
     return promise;

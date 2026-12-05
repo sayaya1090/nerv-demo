@@ -583,7 +583,7 @@
         description: "주문/결제 핵심 API 운영 카나리 배포 스테이지 (관리자 승인 후 수동 승격)",
         zone: "secure",
         repo_id: "orders-service",
-        upstream_stages: ["orders-staging"],
+        upstream_targets: ["orders-staging"],
         default_branch: "main",
         default_env: "prod",
         default_strategy: "canary",
@@ -636,7 +636,7 @@
     if (z === "secure" && role === "manager") list.push({id: "inbox", title: "결정 수신함", path: "/inbox", badge: pending().length + pendingRemoteHandoffs(z).length});
     list.push(
       {id: "cases", title: "케이스", path: "/cases", badge: visibleCases(z).filter(c => !c.archived).length},
-      {id: "releases", title: "릴리즈 및 배포", path: "/releases"},
+      {id: "releases", title: "릴리즈 및 배포", path: "/releases", badge: state.releases.filter(r => (z === "secure" || r.release.zone === "open") && r.release.state !== "released" && r.release.state !== "rolled_back").length},
       {id: "hub", title: "산출물 저장소", path: "/hub"},
       {id: "seats", title: "담당 에이전트", path: "/seats"},
       {id: "agents", title: "런타임 상태", path: "/agents"},
@@ -1288,7 +1288,7 @@
       const projMap = new Map((state.projects || []).map(p => [p.project_id, p]));
       for (const sid of stageIds) {
         const proj = projMap.get(sid);
-        const upstreams = Array.isArray(proj?.upstream_stages) ? proj.upstream_stages.filter(u => stageIds.includes(u)) : [];
+        const upstreams = Array.isArray(proj?.upstream_targets) ? proj.upstream_targets.filter(u => stageIds.includes(u)) : [];
         const upstreamSatisfied = upstreams.every(u => r.stage_states[u]?.state === "deployed");
         const stSchedule = schedule.filter(m => !m.stage_id || m.stage_id === sid);
         const stPassed = stSchedule.filter(m => m.status === "passed" || m.status === "waived").length;
