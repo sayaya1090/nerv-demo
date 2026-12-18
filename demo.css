@@ -1,0 +1,10 @@
+:root{--demo-banner-h:44px}
+#demo-banner{position:relative;background:#07090b;color:#ffc240;font:600 12px/1.5 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;padding:9px clamp(16px,4vw,48px) 15px;text-align:center;border-bottom:1px solid #ff7a1a}
+#demo-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(-45deg,#ff7a1a 0 10px,#07090b 10px 20px)}
+/* 데스크톱: 배너를 상단에 고정하고, 고정 메뉴 패널이 배너 아래에서 시작하도록 높이를 알려 줍니다. */
+@media (min-width:761px){
+  :root{--nerv-top-offset:var(--demo-banner-h)}
+  #demo-banner{position:sticky;top:0;z-index:20;box-sizing:border-box;height:var(--demo-banner-h);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.demo-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.demo-quick md-outlined-button{flex:1 1 140px}
