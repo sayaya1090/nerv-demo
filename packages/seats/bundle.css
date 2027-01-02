@@ -1,0 +1,41 @@
+@layer components{#nerv-view:has(#seat-hub-tabs){grid-template-columns: minmax(0, 1fr);}
+#seat-hub-body{display: grid;grid-template-columns: minmax(0, 1fr);gap: 16px;min-width: 0;}
+.tab-scroll-shell{display: flex;align-items: center;grid-column: 1 / -1;min-width: 0;width: 100%;}
+.tab-scroll-btn{flex: 0 0 44px;height: 44px;margin-bottom: 4px;padding: 0;border: 0;border-radius: var(--md-sys-shape-corner-full, 999px);background: transparent;color: var(--md-sys-color-primary);font-size: var(--md-sys-typescale-headline-small-size);line-height: 1;cursor: pointer;}
+.tab-scroll-btn:hover{background: var(--md-sys-color-surface-container-high);}
+.tab-scroll-btn[aria-disabled="true"]{opacity: 0.38;cursor: default;}
+.tab-scroll-btn:focus-visible{outline: 2px solid var(--md-sys-color-primary);outline-offset: -2px;}
+.tab-scroll-btn[hidden]{display: none;}
+#seat-hub-tabs{width: 100%;min-width: 0;margin: 0.5rem 0 0.75rem;overflow-x: auto;overflow-y: hidden;scroll-behavior: auto;}
+#seat-hub-tabs md-primary-tab{box-sizing: border-box;flex: 1 1 0;min-width: 0;height: 48px;--md-primary-tab-container-height: 48px;padding-inline: 8px;text-align: center;}
+#seat-hub-tabs .seat-tab-label,
+#settings-category-tabs .settings-tab-label{pointer-events: none;min-width: 0;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+.seat-hub-panel{margin-bottom: 0.85rem;}
+.seat-hub-run-list{display: flex;flex-direction: column;gap: 0.45rem;margin-top: 0.5rem;}
+.seat-hub-run-item{display: flex;flex-wrap: wrap;align-items: center;gap: 0.55rem;padding: 0.45rem 0.7rem;border-radius: var(--md-sys-shape-corner-small, 4px);border: 1px solid var(--md-sys-color-outline-variant);}
+.seat-hub-kpi-grid{display: grid;grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));gap: 0.65rem;margin-top: 0.5rem;}
+.seat-hub-memory-list{margin: 0.55rem 0 0;padding-left: 1.25rem;display: flex;flex-direction: column;gap: 0.3rem;}
+.seat-location-mode{display: flex;flex-direction: column;gap: 8px;padding: 10px 12px;border-radius: var(--md-sys-shape-corner-small);border: 1px solid var(--md-sys-color-outline-variant);background: var(--md-sys-color-surface-container-low);}
+.seat-location-mode-head{display: flex;flex-wrap: wrap;align-items: center;gap: 8px 12px;}
+.seat-location-mode-label{font-size: var(--md-sys-typescale-label-medium-size);font-weight: 600;color: var(--md-sys-color-on-surface-variant);}
+.seat-location-mode-chips{display: inline-flex;flex-wrap: wrap;gap: 6px;}
+.seat-location-mode-hint{font-size: var(--md-sys-typescale-body-small-size);color: var(--md-sys-color-on-surface-variant);}
+.seat-location-group[hidden]{display: none !important;}
+.seats-filter-bar{justify-content: flex-start;align-items: center;gap: 10px 12px;padding: 10px 14px;}
+.seats-filter-bar > md-chip-set,
+.seats-filter-bar > .agents-status-chips{margin-top: 0;margin-bottom: 0;flex: 0 0 auto;}
+.seats-filter-bar .seats-search-field{flex: 1 1 240px;min-width: 180px;max-width: 400px;--md-outlined-text-field-top-space: 8px;--md-outlined-text-field-bottom-space: 8px;--md-outlined-text-field-input-text-size: 14px;--md-outlined-text-field-input-text-line-height: 20px;--md-outlined-text-field-container-shape: var(--md-sys-shape-corner-small, 10px);}
+.seats-filter-bar .agents-filter-count{margin-left: 0;font-size: var(--md-sys-typescale-label-medium-size, 0.8rem);color: var(--md-sys-color-on-surface-variant);white-space: nowrap;}
+.seats-filter-actions{display: inline-flex;align-items: center;gap: 8px;flex-wrap: wrap;margin-left: auto;}
+.seats-filter-actions md-filled-tonal-button,
+.seats-filter-actions md-outlined-button{--md-filled-tonal-button-container-height: 36px;--md-outlined-button-container-height: 36px;white-space: nowrap;}
+@media (max-width: 720px){.seats-filter-bar{gap: 8px 10px;padding: 10px 12px;}
+.seats-filter-bar > md-chip-set,
+.seats-filter-bar > .agents-status-chips{flex: 1 1 auto;min-width: 0;}
+.seats-filter-bar .agents-filter-count{order: 1;margin-left: auto;}
+.seats-filter-bar .seats-search-field{order: 2;flex: 1 1 100%;width: 100%;min-width: 0;max-width: none;}
+.seats-filter-actions{order: 3;width: 100%;margin-left: 0;}
+.seats-filter-actions md-filled-tonal-button,
+.seats-filter-actions md-outlined-button{flex: 1 1 auto;}
+}
+}
